@@ -5,7 +5,6 @@
 2. [Modelagem Conceitual](#modelagem-conceitual)
 3. [Modelagem Lógica](#modelagem-lógica)
 4. [Modelagem Física](#modelagem-física)
-5. [CRUD](#crud)
 6. [Relatórios](#relatórios)
 
 ---
@@ -63,6 +62,10 @@ Sistema de **Delivery de Alimentos** que gerencia pedidos entre clientes, restau
 ✅ **Derivados**: Total, Validade  
 ✅ **Chave**: CPF, CNPJ, CNH, ID_Pedido
 
+
+<img width="1051" height="1081" alt="DER drawio" src="https://github.com/user-attachments/assets/ee832e26-1922-4bf9-a577-67e6ab0cf888" />
+
+
 ---
 
 ## Modelagem Conceitual
@@ -79,22 +82,7 @@ O DER apresenta as 5 entidades principais com seus atributos e relacionamentos:
 
 ## Modelagem Lógica
 
-### Estrutura das Tabelas
-
-```
-CLIENTE (CPF_PK, Nome, Telefone, End_Rua, End_Numero, End_Bairro)
-
-PEDIDOS (ID_Pedido_PK, Nome, Preço, Restrição, Data_Produção, 
-         CPF_Cliente_FK, CNH_Entregador_FK, CNPJ_Restaurante_FK)
-
-ENTREGADOR (CNH_PK, Nome, Veículo)
-
-RESTAURANTE (CNPJ_PK, Nome, Telefone, End_Rua, End_Numero, End_Bairro)
-
-FORNECEDOR (CNPJ_PK, Produtos, Preços)
-
-FORNECE (CNPJ_Fornecedor_FK, CNPJ_Restaurante_FK)
-```
+<img width="2720" height="3680" alt="modelo_logico_der" src="https://github.com/user-attachments/assets/cc327ee5-2bd2-4fc0-8c85-b000c7e8a2e8" />
 
 ### Chaves
 - **PK (Primary Key)**: CPF, CNPJ, CNH, ID_Pedido
@@ -170,7 +158,6 @@ modelagem-banco-dados-delivery/
 ├── README.md (este arquivo)
 ├── script_criacao.sql (CREATE TABLE com todas as tabelas)
 ├── inserts_dados.sql (Mínimo 50 registros por tabela)
-├── crud_exemplos.sql (Exemplos de INSERT, SELECT, UPDATE, DELETE)
 └── relatorios.sql (10 consultas SQL de relatório)
 ```
 
@@ -188,12 +175,7 @@ modelagem-banco-dados-delivery/
    psql -U seu_usuario < inserts_dados.sql
    ```
 
-3. **Execute as consultas de CRUD**:
-   ```bash
-   psql -U seu_usuario < crud_exemplos.sql
-   ```
-
-4. **Execute os relatórios**:
+3. **Execute os relatórios**:
    ```bash
    psql -U seu_usuario < relatorios.sql
    ```
